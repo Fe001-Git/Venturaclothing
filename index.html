@@ -120,7 +120,7 @@ svg.bi{stroke:none;fill:none}
 var NUM="5585987797183";
 var LINKS={
   whatsapp:"https://wa.me/"+NUM,
-  instagram:"https://www.instagram.com/venturaclothingg?lqvp=MWRseWwwMmt2bXR6eQ==",
+  instagram:"https://www.instagram.com/venturaclothingg/",
   endereco:"https://maps.app.goo.gl/QGbZ8w4EvCBfQWCm7"
 };
 // ===== PRODUTOS: n nome, d descrição, p preço, i fotos =====
@@ -184,9 +184,11 @@ zs.onpointerup=zs.onpointercancel=function(e){if(!pts[e.pointerId])return;delete
   if(!moved&&e.type=="pointerup"){var t=Date.now();if(t-lastTap<320){sc=sc>1?1:2.5;tx=ty=0;lastTap=0}else lastTap=t}
   ap()};
 zs.addEventListener("wheel",function(e){e.preventDefault();sc=Math.max(1,Math.min(5,sc*(e.deltaY<0?1.15:.87)));if(sc==1)tx=ty=0;lim();ap()},{passive:false});
-$("ig").onclick=function(e){var ua=navigator.userAgent,u="venturaclothingg",web=LINKS.instagram,go=function(l){try{(window.top||window).location.href=l}catch(x){location.href=l}};
-  if(/android/i.test(ua)){e.preventDefault();go("intent://instagram.com/_u/"+u+"/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url="+encodeURIComponent(web)+";end")}
-  else if(/iphone|ipad|ipod/i.test(ua)){e.preventDefault();var t=setTimeout(function(){go(web)},1300);document.addEventListener("visibilitychange",function(){if(document.hidden)clearTimeout(t)});go("instagram://user?username="+u)}};
+// Instagram: no celular o botão aponta direto para o aplicativo
+(function(){var a=$("ig"),ua=navigator.userAgent,u="venturaclothingg",h="";
+  if(/android/i.test(ua))h="intent://www.instagram.com/_u/"+u+"/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url="+encodeURIComponent(LINKS.instagram)+";end";
+  else if(/iphone|ipad|ipod/i.test(ua))h="instagram://user?username="+u;
+  if(h){a.href=h;a.removeAttribute("target")}})();
 $("lzx").onclick=closeLz;$("lzp").onclick=function(){show(ix-1)};$("lzn").onclick=function(){show(ix+1)};
 document.addEventListener("keydown",function(e){if(lz.classList.contains("on")){if(e.key==="Escape")closeLz();else if(e.key==="ArrowRight")show(ix+1);else if(e.key==="ArrowLeft")show(ix-1);return}if(e.key==="Escape")oc(false)});
 </script>
