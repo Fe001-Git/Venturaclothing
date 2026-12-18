@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VDEGEm6YFoI8kVaxUc132/ElcT8MLdM1d2yJ3Usrj3A='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/NKD4eUmNkWqbM1FscRjnXWVyRDcQcdFtBwxVP+2VNk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ventura Clothing</title>
 <meta name="claude:search" content="Página de links da Ventura Clothing, moda feminina de Fortaleza-CE, no estilo Linktree. Botões para catálogo, WhatsApp, Instagram e endereço no Google Maps. O catálogo mostra foto, nome e preço de cada look, com botão para chamar a loja no WhatsApp. Visual elegante e escuro, com detalhes champagne e tipografia serifada.">
@@ -210,7 +210,7 @@ function render(){
   grid.innerHTML="";
   P.forEach(function(o){
     if(f!="all"&&cat(o)!=f)return;
-    if(q&&!norm(o.n+" "+(o.d||"")+" "+(o.k||"")).split(" ").join(" ").includes(q))return;
+    if(q&&!norm(o.n).includes(q))return;
     var w="https://wa.me/"+NUM+"?text="+encodeURIComponent("Oiee, tenho interesse no "+o.n+(o.p?" (R$ "+o.p+")":"")+" da Ventura Clothing! Pode me passar mais informações?");
     var c=document.createElement("div");c.className="card";
     c.innerHTML='<div class="pw"><div class="ph">'+o.i.map(function(i){return '<img loading="lazy" decoding="async" alt="'+o.n+'" '+pic(i)+'>'}).join("")+'</div>'+(o.i.length>1?'<span class="cnt">1 / '+o.i.length+'</span>':'')+'</div><p class="nm">'+o.n+'</p>'+(o.p?'<p class="pr">R$ '+o.p+'</p>':'')+'<a class="cb" target="_blank" rel="noopener" href="'+w+'">'+WA+'Chamar no WhatsApp</a>';
